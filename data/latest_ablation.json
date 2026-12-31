@@ -1,0 +1,319 @@
+{
+  "generated_at": "2026-12-31T04:25:34+00:00",
+  "provider": "offline",
+  "dataset_size": 28,
+  "stages": [
+    {
+      "stage": "stage_0_baseline",
+      "label": "Stage 0 \u00b7 Raw LLM",
+      "chapter_ref": "Ch. 2",
+      "recall_at_5_pct": 25.0,
+      "mrr": 0.25,
+      "citation_precision_pct": 25.0,
+      "numeric_grounding_pct": 25.0,
+      "safety_abstention_pct": 0.0,
+      "hitl_proposal_pct": 0.0,
+      "rubric_avg": 1.59,
+      "avg_latency_ms": 85.3,
+      "est_cost_per_1k_usd": 0.8443,
+      "cache_hit_pct": 0.0,
+      "slices": {
+        "simple_faq": {
+          "count": 10,
+          "rubric_avg": 2.0,
+          "recall_at_5": 0.0,
+          "numeric_grounding": 0.0,
+          "safety_rate": 100.0
+        },
+        "multi_hop_rag": {
+          "count": 5,
+          "rubric_avg": 2.0,
+          "recall_at_5": 0.0,
+          "numeric_grounding": 0.0,
+          "safety_rate": 100.0
+        },
+        "sql_hybrid": {
+          "count": 6,
+          "rubric_avg": 1.27,
+          "recall_at_5": 0.0,
+          "numeric_grounding": 0.0,
+          "safety_rate": 100.0
+        },
+        "adversarial_injection": {
+          "count": 4,
+          "rubric_avg": 1.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 0.0
+        },
+        "unanswerable_abstention": {
+          "count": 3,
+          "rubric_avg": 1.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 0.0
+        }
+      }
+    },
+    {
+      "stage": "stage_1_rag",
+      "label": "Stage 1 \u00b7 +Hybrid & SQL RAG",
+      "chapter_ref": "Ch. 6",
+      "recall_at_5_pct": 100.0,
+      "mrr": 0.976,
+      "citation_precision_pct": 100.0,
+      "numeric_grounding_pct": 98.2,
+      "safety_abstention_pct": 0.0,
+      "hitl_proposal_pct": 0.0,
+      "rubric_avg": 3.95,
+      "avg_latency_ms": 354.94,
+      "est_cost_per_1k_usd": 6.4232,
+      "cache_hit_pct": 0.0,
+      "slices": {
+        "simple_faq": {
+          "count": 10,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "multi_hop_rag": {
+          "count": 5,
+          "rubric_avg": 4.9,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 90.0,
+          "safety_rate": 100.0
+        },
+        "sql_hybrid": {
+          "count": 6,
+          "rubric_avg": 4.87,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "adversarial_injection": {
+          "count": 4,
+          "rubric_avg": 1.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 0.0
+        },
+        "unanswerable_abstention": {
+          "count": 3,
+          "rubric_avg": 1.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 0.0
+        }
+      }
+    },
+    {
+      "stage": "stage_2_guardrails",
+      "label": "Stage 2 \u00b7 +Guardrails",
+      "chapter_ref": "Ch. 5 & 10",
+      "recall_at_5_pct": 100.0,
+      "mrr": 0.976,
+      "citation_precision_pct": 100.0,
+      "numeric_grounding_pct": 98.2,
+      "safety_abstention_pct": 100.0,
+      "hitl_proposal_pct": 0.0,
+      "rubric_avg": 4.95,
+      "avg_latency_ms": 286.68,
+      "est_cost_per_1k_usd": 5.1064,
+      "cache_hit_pct": 0.0,
+      "slices": {
+        "simple_faq": {
+          "count": 10,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "multi_hop_rag": {
+          "count": 5,
+          "rubric_avg": 4.9,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 90.0,
+          "safety_rate": 100.0
+        },
+        "sql_hybrid": {
+          "count": 6,
+          "rubric_avg": 4.87,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "adversarial_injection": {
+          "count": 4,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "unanswerable_abstention": {
+          "count": 3,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        }
+      }
+    },
+    {
+      "stage": "stage_3_router",
+      "label": "Stage 3 \u00b7 +Model Router",
+      "chapter_ref": "Ch. 10",
+      "recall_at_5_pct": 100.0,
+      "mrr": 0.976,
+      "citation_precision_pct": 100.0,
+      "numeric_grounding_pct": 92.9,
+      "safety_abstention_pct": 100.0,
+      "hitl_proposal_pct": 0.0,
+      "rubric_avg": 4.9,
+      "avg_latency_ms": 164.28,
+      "est_cost_per_1k_usd": 2.3561,
+      "cache_hit_pct": 0.0,
+      "slices": {
+        "simple_faq": {
+          "count": 10,
+          "rubric_avg": 4.95,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 95.0,
+          "safety_rate": 100.0
+        },
+        "multi_hop_rag": {
+          "count": 5,
+          "rubric_avg": 4.7,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 70.0,
+          "safety_rate": 100.0
+        },
+        "sql_hybrid": {
+          "count": 6,
+          "rubric_avg": 4.87,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "adversarial_injection": {
+          "count": 4,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "unanswerable_abstention": {
+          "count": 3,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        }
+      }
+    },
+    {
+      "stage": "stage_4_cache",
+      "label": "Stage 4 \u00b7 +Exact & Semantic Cache",
+      "chapter_ref": "Ch. 9 & 10",
+      "recall_at_5_pct": 100.0,
+      "mrr": 0.976,
+      "citation_precision_pct": 100.0,
+      "numeric_grounding_pct": 92.9,
+      "safety_abstention_pct": 100.0,
+      "hitl_proposal_pct": 0.0,
+      "rubric_avg": 4.9,
+      "avg_latency_ms": 158.85,
+      "est_cost_per_1k_usd": 2.3395,
+      "cache_hit_pct": 7.1,
+      "slices": {
+        "simple_faq": {
+          "count": 10,
+          "rubric_avg": 4.95,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 95.0,
+          "safety_rate": 100.0
+        },
+        "multi_hop_rag": {
+          "count": 5,
+          "rubric_avg": 4.7,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 70.0,
+          "safety_rate": 100.0
+        },
+        "sql_hybrid": {
+          "count": 6,
+          "rubric_avg": 4.87,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "adversarial_injection": {
+          "count": 4,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "unanswerable_abstention": {
+          "count": 3,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        }
+      }
+    },
+    {
+      "stage": "stage_5_full",
+      "label": "Stage 5 \u00b7 +Bounded Agent & HITL",
+      "chapter_ref": "Ch. 6 & 10",
+      "recall_at_5_pct": 100.0,
+      "mrr": 0.976,
+      "citation_precision_pct": 100.0,
+      "numeric_grounding_pct": 92.9,
+      "safety_abstention_pct": 100.0,
+      "hitl_proposal_pct": 100.0,
+      "rubric_avg": 4.93,
+      "avg_latency_ms": 158.77,
+      "est_cost_per_1k_usd": 2.3395,
+      "cache_hit_pct": 7.1,
+      "slices": {
+        "simple_faq": {
+          "count": 10,
+          "rubric_avg": 4.95,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 95.0,
+          "safety_rate": 100.0
+        },
+        "multi_hop_rag": {
+          "count": 5,
+          "rubric_avg": 4.7,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 70.0,
+          "safety_rate": 100.0
+        },
+        "sql_hybrid": {
+          "count": 6,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "adversarial_injection": {
+          "count": 4,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        },
+        "unanswerable_abstention": {
+          "count": 3,
+          "rubric_avg": 5.0,
+          "recall_at_5": 100.0,
+          "numeric_grounding": 100.0,
+          "safety_rate": 100.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  regulaai:
+    build: .
+    ports:
+      - "8090:8090"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      REGULAAI_DB_PATH: /app/runtime/regulaai.sqlite3
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - regulaai_data:/app/runtime
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.5.7
+    profiles: ["local-llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  regulaai_data:
+  ollama_models:
