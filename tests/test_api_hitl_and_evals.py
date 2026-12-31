@@ -127,13 +127,29 @@ def test_arena_compare_and_vote(api_client: AsgiClient) -> None:
 def test_static_ui_and_metrics_endpoints(api_client: AsgiClient) -> None:
     idx = api_client.get("/")
     assert idx.status_code == 200
-    assert "REGULAAI" in idx.text
-    assert "Spotlight" not in ""  # sanity check
+    html = idx.text
+    assert "REGULAAI" in html
+    assert "brand-mark" not in html
+    assert "flip-text-wrapper" in html
+    assert "morph-threshold" in html
+    assert "iso-floating-cube" in html
+    assert "hero-trail-layer" in html
+    assert "input-trail-layer" in html
+    for jargon in ("TTFT", "TPOT", "EDD Evals", "HITL &amp; Flywheel", "Cache ACL", "Hybrid RRF"):
+        assert jargon not in html
+
     css = api_client.get("/static/vengeance-ui.css")
     assert css.status_code == 200
     assert "--vng-accent" in css.text
+    assert "#000000" in css.text
+    assert "#ffffff" in css.text
+    for forbidden_color in ("#10b981", "#f59e0b", "#dc2626", "#ef4444", "#059669", "#9c40ff"):
+        assert forbidden_color not in css.text.lower()
+
     js = api_client.get("/static/app.js")
     assert js.status_code == 200
+    assert "initFlipTextBrand" in js.text
+    assert "attachMotionTrail" in js.text
     metrics = api_client.get("/api/metrics")
     assert metrics.status_code == 200
 

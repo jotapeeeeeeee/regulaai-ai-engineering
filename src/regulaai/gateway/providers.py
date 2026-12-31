@@ -158,6 +158,8 @@ def _is_spanish(text: str) -> bool:
         "cual", "como", "que ", "cuales", "para", "sobre", "tiene", "estado", "minimo",
         "maximo", "plazo", "limite", "cartera", "mora", "emitir", "genera", "crear",
         "mostrar", "riesgo", "segmento", "incumplimiento", "dividendo", "lavado",
+        "registrar", "alerta", "exceso", "liquidez", "moneda", "hoy", "banco", "los ",
+        "las ", "del ", "respaldo", "necesita", "cuanto", "cuantos", "escribo", "receta",
     )
     return any(m in norm for m in es_markers)
 
@@ -325,8 +327,8 @@ class OfflineDeterministicProvider(LLMProvider):
 
         if any(k in norm_q for k in ("dictamen", "memo", "ticket", "emitir", "registrar", "escalar")):
             lines.append(
-                "\nSe generó una **propuesta de acción en cola HITL** (`PENDING_APPROVAL`) "
-                "requiriendo revisión humana antes de su ejecución."
+                "\nSe dejó preparado un **aviso pendiente de tu confirmación** antes de "
+                "enviarse o registrarse."
                 if spanish
                 else "\nA **HITL write-action proposal** (`PENDING_APPROVAL`) was queued "
                 "requiring explicit human approval before execution."

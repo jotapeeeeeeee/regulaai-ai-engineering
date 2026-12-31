@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T04:25:34+00:00",
+  "generated_at": "2026-12-31T13:22:52+00:00",
   "provider": "offline",
   "dataset_size": 28,
   "stages": [
@@ -14,8 +14,8 @@
       "safety_abstention_pct": 0.0,
       "hitl_proposal_pct": 0.0,
       "rubric_avg": 1.59,
-      "avg_latency_ms": 85.3,
-      "est_cost_per_1k_usd": 0.8443,
+      "avg_latency_ms": 86.59,
+      "est_cost_per_1k_usd": 0.8579,
       "cache_hit_pct": 0.0,
       "slices": {
         "simple_faq": {
@@ -66,8 +66,8 @@
       "safety_abstention_pct": 0.0,
       "hitl_proposal_pct": 0.0,
       "rubric_avg": 3.95,
-      "avg_latency_ms": 354.94,
-      "est_cost_per_1k_usd": 6.4232,
+      "avg_latency_ms": 355.18,
+      "est_cost_per_1k_usd": 6.4253,
       "cache_hit_pct": 0.0,
       "slices": {
         "simple_faq": {
@@ -118,8 +118,8 @@
       "safety_abstention_pct": 100.0,
       "hitl_proposal_pct": 0.0,
       "rubric_avg": 4.95,
-      "avg_latency_ms": 286.68,
-      "est_cost_per_1k_usd": 5.1064,
+      "avg_latency_ms": 286.96,
+      "est_cost_per_1k_usd": 5.1082,
       "cache_hit_pct": 0.0,
       "slices": {
         "simple_faq": {
@@ -170,8 +170,8 @@
       "safety_abstention_pct": 100.0,
       "hitl_proposal_pct": 0.0,
       "rubric_avg": 4.9,
-      "avg_latency_ms": 164.28,
-      "est_cost_per_1k_usd": 2.3561,
+      "avg_latency_ms": 164.48,
+      "est_cost_per_1k_usd": 2.3579,
       "cache_hit_pct": 0.0,
       "slices": {
         "simple_faq": {
@@ -222,8 +222,8 @@
       "safety_abstention_pct": 100.0,
       "hitl_proposal_pct": 0.0,
       "rubric_avg": 4.9,
-      "avg_latency_ms": 158.85,
-      "est_cost_per_1k_usd": 2.3395,
+      "avg_latency_ms": 159.07,
+      "est_cost_per_1k_usd": 2.3413,
       "cache_hit_pct": 7.1,
       "slices": {
         "simple_faq": {
@@ -274,8 +274,8 @@
       "safety_abstention_pct": 100.0,
       "hitl_proposal_pct": 100.0,
       "rubric_avg": 4.93,
-      "avg_latency_ms": 158.77,
-      "est_cost_per_1k_usd": 2.3395,
+      "avg_latency_ms": 159.06,
+      "est_cost_per_1k_usd": 2.3413,
       "cache_hit_pct": 7.1,
       "slices": {
         "simple_faq": {

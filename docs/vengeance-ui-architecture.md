@@ -1,39 +1,31 @@
-# Vengeance UI Integration & Frontend Latency Architecture
+# Vengeance UI Integration & Monochrome Frontend Architecture
 
-RegulaAI's web interface (`src/regulaai/web/`) implements the design language, CSS tokens, typography, and signature interaction patterns of **[Vengeance UI](https://www.vengenceui.com/)** (`Ashutoshx11/VengeanceUI`), configured in [`components.json`](../components.json) with the `@vengeanceui` registry alias.
+RegulaAI's public web interface (`src/regulaai/web/`) adapts the official homepage components, CSS tokens, typography, and motion choreography of **[Vengeance UI](https://www.vengenceui.com/)** (`Ashutoshx11/VengeanceUI`), registered in [`components.json`](../components.json) under `@vengeanceui`.
 
-Instead of pulling in Three.js/WebGL loops or heavy client bundles that hurt dashboard responsiveness, every Vengeance UI primitive is distilled to **zero-dependency ES Modules + CSS Houdini `@property` + GPU-only `transform`/`opacity`** served directly from FastAPI.
+## 1. Visual & Language Direction
 
-## 1. Component Mapping (`Ashutoshx11/VengeanceUI` → `RegulaAI`)
+- **Strict Monochrome Black & White:**
+  - Dark mode (default): pure black canvas (`#000000`), elevated obsidian surfaces (`#070708`), crisp white typography and architectural hairline borders (`rgba(255, 255, 255, 0.16)` / `0.48`).
+  - Light mode: pure white canvas (`#ffffff`), crisp black typography and borders (`rgba(0, 0, 0, 0.15)` / `0.48`).
+  - Zero purple/violet or saturated accent fills; state hierarchy relies on solid inverted pills, border contrast, and motion.
+- **No `R` Icon or Logo Image:** The navbar renders **`REGULAAI`** directly as 3D kinetic typography (`FlipText`).
+- **Plain Public Spanish:** All user-facing labels avoid internal AI/engineering jargon (`TTFT`, `TPOT`, `EDD`, `HITL`, `Cache ACL`, `Hybrid RRF`, raw SQL strings). Technical telemetry remains available via the REST API (`/api/metrics`, `/api/traces`, `/api/evals/latest`).
 
-| Vengeance UI Registry Component | Source / Adaptation | Role in RegulaAI |
+## 2. Official Vengeance UI Components Adapted (`Ashutoshx11/VengeanceUI`)
+
+| Upstream Component | Source File | Implementation in RegulaAI |
 | :--- | :--- | :--- |
-| `vengeance-theme` (`vengeance-theme.json`) | `vengeance-ui.css` (`:root` & `.dark`) | Shared `--vng-*` tokens, radii, transition speed; overridden with **Obsidian `#09090b` + Financial Emerald `#10b981` (`hue=158`) + Amber `#f59e0b`** (zero purple/violet). |
-| Typography (`layout.tsx` & `globals.css`) | `index.html` (`display=swap`) | `Inter` (UI prose), `Orbitron` (display brand/section labels), `Fira Code` (tabular metrics, SQL, chunk IDs, trace IDs). |
-| `spotlight-navbar` | `#spotlight-nav` + `initSpotlightNav()` | Floating glass nav with mouse-tracked radial spotlight (`--spotlight-x`) and sliding active bottom ambience (`--ambience-x`). |
-| `generate-button` | `.gen-btn` (`hue=158`) + `setGenButtonLabel()` | Primary query CTA with specular inset glow, flickering sparkle SVG, and staggered letter pulse during SSE streaming. |
-| `animated-button` | `.vng-anim-btn` | Diagonal shine mask on hover for secondary controls (Feedback, Arena, Clear Cache). |
-| `corner-button` | `.vng-corner-btn` | Technical corner-bracket CTA for Refresh Traces, Run Ablation, and JSONL Export. |
-| `radial-glow-button` | `.rg-button` (CSS `@property`) | Houdini animated radial gradient button for HITL Approve / Reject actions. |
-| `glow-border-card` / `border-beam` | `.vng-card-beam.is-active` | Rotating emerald→amber conic border beam **activated only** while streaming or on `PENDING_APPROVAL` HITL cards. |
-| `kinetic-text-loader` | `#stream-loader` | Animated stage indicator showing real pipeline step progress during SSE streaming. |
-| `stats-counter` | `animateNumber()` (`tabular-nums`) | Smooth `rAF` counters for Requests, Latency `p95`, `$/1k q`, Cache Hit %, and Pending HITL. |
-| `line-hover-link` | `.link-hover` | `scale3d` underline animation on clickable `[DOC_ID#cN]` inline citations opening the source-chunk drawer. |
-| `copy-button` | `#copy-answer-btn` | Clipboard copy button with emerald confirmation state. |
-| `kbd` + `search-modal` | `.vng-kbd` + `#cmd-modal` (`⌘K` / `Ctrl+K`) | Keyboard-driven Quick Scenarios launcher for instant risk demos & red-team probes. |
+| `FlipText` | `public/r/flip-text.json` + `globals.css` | Navbar **`REGULAAI`** 3D rotating wordmark (`perspective: 1000px`, `.flip-char`, `rotateX(-90deg)`). |
+| `MorphText` | `public/r/morph-text.json` | Hero headline rotating `CLARAS` / `SEGURAS` / `REALES` via hidden SVG `<feColorMatrix>` threshold filter. |
+| `IsometricHeroBox` + `IsometricGrid` | `src/components/landing/ui/isometric-hero-box.tsx` | Giant floating 3D isometric cube with spline float, isometric pedestal, embossed top **`REGULAAI`** face, and cycling `<foreignObject>` UI previews (paused off-screen via `IntersectionObserver`). |
+| `SpotlightNavbar` | `public/r/spotlight-navbar.json` | Monochrome pill nav (`Consultar`, `Actividad`, `Calidad`, `Por confirmar`) with `rAF` radial cursor light. |
+| `InteractionBuilderCell` (`motion-island`) | `src/components/landing/landing-page-grid.tsx` | 58px architectural hairline grid + rounded input capsule with blinking `.motion-caret` and typing pulse line. |
+| `ImageTrail` (adapted as GPU Motion Trail) | `public/r/image-trail.json` | Pre-allocated pool of 10–12 recycled `translate3d` trail nodes gliding behind pointer movement across Hero & Input stage plus subtle keystroke pulses. |
+| `GenerateButton`, `AnimatedButton`, `CornerButton`, `RadialGlowButton`, `BorderBeam`, `StatsCounter`, `LineHoverLink`, `CopyButton`, `Kbd` | `public/r/*.json` | Pure B&W CSS adaptations using Houdini `@property` and GPU-only `transform`/`opacity`. |
 
-## 2. Performance & Latency Budgets
+## 3. Performance & Accessibility Guardrails
 
-- **Zero heavy runtime frameworks:** Total static asset footprint (`index.html` + `vengeance-ui.css` + `app.js`) is under 45 KB uncompressed with no build step.
-- **60 FPS GPU-composited motion:** Only `transform`, `opacity`, and registered CSS custom properties (`@property`) animate; `BorderBeam` is off on idle cards so background GPU usage stays at zero.
-- **`requestAnimationFrame` coalescing:** Both `SpotlightNavbar` pointer tracking and incoming SSE token deltas coalesce updates inside `rAF`, preventing layout thrashing during fast streaming bursts.
-- **Rendering containment:** Trace waterfall rows, citation cards, and eval table rows use `content-visibility: auto`.
-- **Non-blocking typography & accessibility:** Google Fonts load with `display=swap` and immediate system fallbacks; `@media (prefers-reduced-motion: reduce)` honors user accessibility preferences as required by Vengeance UI conventions.
-
-## 3. Upgrading to Full Next.js + shadcn Registry (Optional)
-
-If you later decouple the frontend into a standalone Next.js workspace, `components.json` is already pre-configured so you can install any upstream TSX component directly:
-
-```bash
-npx shadcn@latest add @vengeanceui/spotlight-navbar @vengeanceui/generate-button @vengeanceui/border-beam
-```
+- Zero build step and zero runtime JS frameworks; fast initial load from FastAPI.
+- `BorderBeam` spins only on active streaming or pending confirmation cards.
+- Pointer tracking, SSE streaming deltas, and motion trails coalesce through `requestAnimationFrame` with zero per-frame DOM allocations.
+- `@media (prefers-reduced-motion: reduce)` disables all loops and motion trails automatically.
