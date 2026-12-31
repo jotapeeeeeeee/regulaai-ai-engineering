@@ -64,11 +64,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def security_headers(request: Any, call_next: Any) -> Any:
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
+        if request.url.path.startswith("/api/"):
+            response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         if request.url.path.startswith("/static/"):
-            response.headers["Cache-Control"] = "public, max-age=300"
+            response.headers["Cache-Control"] = "no-cache"
         return response
 
     application.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
