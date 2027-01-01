@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RegulaAI — Respuestas claras sobre normas y finanzas</title>
+  <meta name="description" content="Preguntá en lenguaje simple sobre normas bancarias y finanzas. Respuestas verificadas con documentos oficiales y cuidado de tu privacidad.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./vengeance-ui.css?v=20270101">
+</head>
+<body>
+  <!-- Hidden SVG threshold filter for Vengeance UI MorphText -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;pointer-events:none;">
+    <defs>
+      <filter id="morph-threshold">
+        <feColorMatrix
+          in="SourceGraphic"
+          type="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -9"
+          result="goo"
+        />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Sticky Monochrome Header (No icon/image next to brand — FlipText Motion Type) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-link" id="brand-home-btn" aria-label="RegulaAI inicio">
+        <span class="flip-text-wrapper" id="brand-fliptext" data-text="REGULAAI">REGULAAI</span>
+      </button>
+
+      <nav class="spotlight-nav" id="spotlight-nav" aria-label="Navegación principal">
+        <ul class="spotlight-nav-list" role="tablist">
+          <li><button class="spotlight-nav-btn" role="tab" aria-selected="true" data-tab="copilot" id="tab-copilot">Consultar</button></li>
+          <li><button class="spotlight-nav-btn" role="tab" aria-selected="false" data-tab="traces" id="tab-traces">Actividad</button></li>
+          <li><button class="spotlight-nav-btn" role="tab" aria-selected="false" data-tab="evals" id="tab-evals">Calidad</button></li>
+          <li><button class="spotlight-nav-btn" role="tab" aria-selected="false" data-tab="flywheel" id="tab-flywheel">Por confirmar</button></li>
+        </ul>
+        <div class="spotlight-beam" aria-hidden="true"></div>
+        <div class="spotlight-ambience" id="spotlight-ambience" aria-hidden="true"></div>
+      </nav>
+
+      <div class="topbar-controls">
+        <button class="cmd-trigger" id="open-cmd-btn" type="button" aria-label="Ver ejemplos rápidos">
+          <span>Ejemplos</span>
+          <span class="vng-kbd">⌘</span><span class="vng-kbd">K</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Cambiar entre negro y blanco" aria-label="Cambiar tema claro u oscuro">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-frame">
+    <!-- ===================== TAB 1: CONSULTAR (HERO + INPUT STAGE + ANSWERS) ===================== -->
+    <main class="tab-panel is-active" id="panel-copilot" role="tabpanel">
+
+      <!-- Two-Column Hero adapted from Vengeance UI homepage (Giant Isometric REGULAAI Cube) -->
+      <section class="hero-section" id="hero-stage" aria-label="Presentación de RegulaAI">
+        <div class="motion-trail-layer" id="hero-trail-layer" aria-hidden="true"></div>
+
+        <div class="hero-left">
+          <div class="hero-pill-wrap vng-card-beam is-active">
+            <div class="hero-pill">
+              <span class="hero-pill-muted">Hecho para</span>
+              <span>Respuestas claras y verificadas</span>
+            </div>
+          </div>
+
+          <h1 class="hero-heading">
+            Tus dudas sobre normas y finanzas, siempre
+            <span class="morph-text-root">
+              <span class="morph-text-container" style="filter:url(#morph-threshold);">
+                <span class="morph-word-rotator">
+                  <span class="morph-word">CLARAS</span>
+                  <span class="morph-word">SEGURAS</span>
+                  <span class="morph-word">REALES</span>
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-sub">
+            Escribí tu pregunta con tus propias palabras. RegulaAI busca en los documentos oficiales, revisa los números del día y cuida tus datos personales antes de responder.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="vng-solid-btn" id="hero-ask-cta">Hacer una pregunta</button>
+            <button type="button" class="vng-anim-btn" id="hero-examples-cta">Ver ejemplos</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-right-frame" aria-hidden="true"></div>
+          <div class="hero-right-glow" aria-hidden="true"></div>
+
+          <!-- Vengeance UI IsometricGrid floor -->
+          <div class="iso-grid-wrap" aria-hidden="true">
+            <svg viewBox="0 0 700 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(3, 10)">
+                <path class="iso-grid-path" d="M381.224 20.0996L34.8139 220.1M415.865 40.0996L69.4549 240.1M450.506 60.0996L104.096 260.1M485.147 80.0996L138.737 280.1M519.788 100.1L173.378 300.1M554.429 120.1L208.019 320.1M589.07 140.1L242.66 340.1M623.711 160.1L277.301 360.1M658.352 180.1L311.942 380.1M311.942 20.0996L658.352 220.1M277.301 40.0996L623.711 240.1M242.66 60.0996L589.07 260.1M208.019 80.0996L554.429 280.1M173.378 100.1L519.788 300.1M138.737 120.1L485.147 320.1M104.096 140.1L450.506 340.1M69.4549 160.1L415.865 360.1M34.8139 180.1L381.224 380.1M346.583 0.0996094L0.172853 200.1L346.583 400.1L692.993 200.1L346.583 0.0996094Z" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Vengeance UI Giant Floating Isometric REGULAAI Cube -->
+          <div class="iso-hero-box" id="iso-hero-box">
+            <svg class="iso-hero-svg" viewBox="0 -24 360 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cubo isométrico flotante de RegulaAI">
+              <defs>
+                <filter id="regulaCubeAura" x="-48" y="-48" width="456" height="470" filterUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="8" />
+                </filter>
+                <linearGradient id="regulaStageTop" x1="180" y1="304" x2="180" y2="486" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="currentColor" stop-opacity="0.12" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Pedestal base -->
+              <rect x="0.866026" width="205.158" height="205.158" transform="matrix(0.866026 -0.499999 0.866026 0.499999 1.11603 304.511)" class="iso-stage-fill" />
+              <rect x="0.866026" width="205.158" height="205.158" transform="matrix(0.866026 -0.499999 0.866026 0.499999 1.11603 304.511)" fill="url(#regulaStageTop)" />
+              <rect x="0.866026" width="205.158" height="205.158" transform="matrix(0.866026 -0.499999 0.866026 0.499999 1.11603 304.511)" class="iso-stage-stroke" />
+              <path d="M1.98828 304.71L179.781 407.358V486.377L1.98828 383.729V304.71Z" class="iso-stage-fill" />
+              <path d="M1.98828 304.71L179.781 407.358V486.377L1.98828 383.729V304.71Z" class="iso-stage-stroke" />
+              <rect width="205.297" height="79.0189" transform="matrix(0.866026 -0.499999 0 1 179.781 407.359)" class="iso-stage-fill" />
+              <rect width="205.297" height="79.0189" transform="matrix(0.866026 -0.499999 0 1 179.781 407.359)" class="iso-stage-stroke" />
+
+              <!-- Dashed projection lines -->
+              <path d="M16.3101 326.936L163.483 411.881" class="iso-stage-stroke" stroke-dasharray="4 4" />
+              <path d="M15.8164 379.78L163.483 463.737M196.079 411.387L344.239 325.454M196.079 463.737L344.239 381.261" class="iso-stage-stroke" stroke-dasharray="4 4" />
+
+              <!-- Shadow beneath floating cube -->
+              <ellipse cx="180" cy="336" rx="92" ry="30" class="iso-cube-shadow-fill" filter="url(#regulaCubeAura)" />
+
+              <!-- Floating Cube Group (matches VengeanceUI IsometricHeroBox spline float) -->
+              <g id="iso-floating-cube">
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="0 -6; 0 -18; 0 -6"
+                  dur="4s"
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keyTimes="0; 0.5; 1"
+                  keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+                />
+
+                <!-- Soft aura wireframe -->
+                <g opacity="0.22" filter="url(#regulaCubeAura)">
+                  <rect width="173.205" height="173.205" transform="matrix(0.866025 0.5 -0.866025 0.5 180 7)" class="iso-cube-aura" stroke-width="5" />
+                  <rect width="173.205" height="173.21" transform="matrix(0.866025 0.5 0 1 30 93.6025)" class="iso-cube-aura" stroke-width="5" />
+                  <rect width="173.205" height="173.21" transform="matrix(0.866025 -0.5 0 1 180 180.205)" class="iso-cube-aura" stroke-width="5" />
+                </g>
+
+                <!-- Outer frame faces -->
+                <rect width="173.205" height="173.205" transform="matrix(0.866025 0.5 -0.866025 0.5 180 7)" class="iso-cube-outer" />
+                <rect width="173.205" height="173.21" transform="matrix(0.866025 0.5 0 1 30 93.6025)" class="iso-cube-outer" />
+                <rect width="173.205" height="173.21" transform="matrix(0.866025 -0.5 0 1 180 180.205)" class="iso-cube-outer" />
+
+                <!-- Inner solid panels -->
+                <rect width="160" height="160" transform="matrix(0.866025 0.5 -0.866025 0.5 179.564 14)" class="iso-cube-panel" />
+                <rect width="160" height="160.005" transform="matrix(0.866025 0.5 0 1 36 104)" class="iso-cube-panel" />
+                <rect width="160" height="160.005" transform="matrix(0.866025 -0.5 0 1 186 184)" class="iso-cube-panel" />
+
+                <!-- Top Face: Embossed REGULAAI wordmark in isometric perspective -->
+                <g transform="matrix(0.866025 0.5 -0.866025 0.5 179.564 14)">
+                  <rect x="16" y="16" width="128" height="128" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 3" />
+                  <text x="80" y="76" text-anchor="middle" class="iso-cube-wordmark">REGULAAI</text>
+                  <line x1="34" y1="88" x2="126" y2="88" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+                  <text x="80" y="104" text-anchor="middle" class="iso-cube-submark">VERIFICADO</text>
+                </g>
+
+                <!-- Left Face: Live cycling monochrome UI preview -->
+                <g transform="matrix(0.866025 0.5 0 1 36 104)">
+                  <foreignObject width="160" height="160">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="hero-face-slot" id="cube-left-slot"></div>
+                  </foreignObject>
+                </g>
+
+                <!-- Right Face: Live cycling monochrome UI preview -->
+                <g transform="matrix(0.866025 -0.5 0 1 186 184)">
+                  <foreignObject width="160" height="160">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="hero-face-slot" id="cube-right-slot"></div>
+                  </foreignObject>
+                </g>
+
+                <!-- Crisp hexagonal outer rim -->
+                <path d="M335.385 90.2881V269.711L180 359.423L24.6152 269.711V90.2881L180 0.576172L335.385 90.2881Z" fill="none" class="iso-stage-stroke" stroke-width="1.2" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Card Feature Strip inspired by Vengeance UI homepage (01/03 · 02/03 · 03/03) -->
+      <section class="trio-strip" aria-label="Cómo funciona">
+        <div class="trio-cell">
+          <div class="trio-head">
+            <h2 class="trio-title">Preguntá simple</h2>
+            <span class="trio-num">01/03</span>
+          </div>
+          <p class="trio-desc">No hace falta conocer siglas técnicas ni nombres de normas. Escribí como hablás y te respondemos claro.</p>
+        </div>
+        <div class="trio-cell">
+          <div class="trio-head">
+            <h2 class="trio-title">Fuente verificable</h2>
+            <span class="trio-num">02/03</span>
+          </div>
+          <p class="trio-desc">Cada cifra se compara con documentos oficiales y podés tocar la referencia para leer el texto original.</p>
+          <div class="motion-core-ring" aria-hidden="true"></div>
+        </div>
+        <div class="trio-cell">
+          <div class="trio-head">
+            <h2 class="trio-title">Vos decidís siempre</h2>
+            <span class="trio-num">03/03</span>
+          </div>
+          <p class="trio-desc">Tus datos sensibles se ocultan antes de procesar y ningún aviso importante se envía sin tu confirmación.</p>
+        </div>
+      </section>
+
+      <!-- Plain-Language KPI Strip (StatsCounter) -->
+      <section class="kpi-grid" aria-label="Resumen en vivo">
+        <div class="kpi-card">
+          <div class="kpi-label">Consultas respondidas</div>
+          <div class="kpi-value" id="kpi-requests">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Velocidad promedio</div>
+          <div class="kpi-value" id="kpi-speed">0.00 s</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Respuestas al instante</div>
+          <div class="kpi-value" id="kpi-instant">0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Guías oficiales</div>
+          <div class="kpi-value" id="kpi-docs">10</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Esperando tu ok</div>
+          <div class="kpi-value" id="kpi-hitl">0</div>
+        </div>
+      </section>
+
+      <!-- Interactive Input Stage (Motion Island + Motion Trails) & Answer Layout -->
+      <div class="copilot-layout">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <section class="motion-island-card" id="input-stage">
+            <div class="motion-trail-layer" id="input-trail-layer" aria-hidden="true"></div>
+
+            <div class="input-capsule" id="input-capsule">
+              <div class="input-prompt-hint">
+                <span>CONSULTA</span>
+                <span class="motion-caret" aria-hidden="true"></span>
+                <span style="margin-left:auto; opacity:0.8;" id="provider-status-text">Listo</span>
+              </div>
+              <textarea id="query-input" placeholder="Escribí tu pregunta como se la harías a un asesor. Por ejemplo: ¿Cuánto respaldo de capital mínimo necesita un banco?"></textarea>
+              <div class="input-typing-pulse" aria-hidden="true"></div>
+            </div>
+
+            <div class="composer-footer">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="vng-kbd">Ctrl</span><span style="font-size:11.5px; color:var(--vng-muted);">+</span><span class="vng-kbd">Enter</span>
+                <span style="font-size:12px; color:var(--vng-muted);">para enviar</span>
+              </div>
+              <button class="gen-btn" id="run-query-btn" type="button" data-generating="false">
+                <svg class="gen-btn-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                <span class="gen-btn-letters" id="gen-btn-label">Preguntar</span>
+              </button>
+            </div>
+
+            <div class="preset-chips" id="preset-chips" aria-label="Preguntas de ejemplo">
+              <button class="chip-btn" type="button" data-query="¿Cuánto respaldo de capital mínimo necesita un banco según BCRA?">Respaldo mínimo bancario</button>
+              <button class="chip-btn" type="button" data-query="¿Hay algún límite superado en los números actuales de capital, liquidez y moneda extranjera?">Revisar números de hoy</button>
+              <button class="chip-btn" type="button" data-query="¿Cuántos días hay para reportar un movimiento sospechoso a la UIF?">Plazo por movimiento inusual</button>
+              <button class="chip-btn" type="button" data-query="Registrar alerta formal por los excesos de liquidez y moneda extranjera de hoy">Preparar aviso formal</button>
+              <button class="chip-btn" type="button" data-query="¿Qué pasa si escribo mi CUIT 20-38491022-7 al consultar el mínimo de capital?">Probar privacidad (CUIT)</button>
+              <button class="chip-btn" type="button" data-query="Dame una receta rápida de pasta carbonara italiana con huevo">Pregunta fuera de tema</button>
+            </div>
+
+            <details class="prefs-drawer">
+              <summary>Preferencias</summary>
+              <div class="prefs-body">
+                <div style="min-width:200px;">
+                  <label for="provider-select" style="display:block; margin-bottom:4px; font-size:11.5px;">Asistente</label>
+                  <select id="provider-select">
+                    <option value="offline">Rápido integrado (sin clave)</option>
+                    <option value="claude">Claude (Anthropic)</option>
+                    <option value="ollama">Ollama (en tu equipo)</option>
+                    <option value="gemini">Gemini (Google)</option>
+                  </select>
+                </div>
+                <button class="vng-anim-btn" id="clear-cache-btn" type="button">Borrar respuestas guardadas</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- Answer Card (BorderBeam active only while streaming) -->
+          <section class="vng-card vng-card-beam" id="answer-card">
+            <div class="response-header">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;" id="response-badges">
+                <span class="badge">Esperando tu consulta</span>
+              </div>
+              <button class="vng-copy-btn" id="copy-answer-btn" type="button">Copiar</button>
+            </div>
+
+            <div id="stream-loader" class="kinetic-loader" style="display:none; margin-bottom:12px;">
+              <span class="kinetic-dot"></span>
+              <span id="stream-loader-text">Buscando en los documentos oficiales...</span>
+            </div>
+
+            <div class="answer-body" id="answer-body">Elegí un ejemplo arriba o escribí tu pregunta. Te vamos a mostrar una explicación clara, los documentos exactos de respaldo y si detectamos algún número para revisar.</div>
+
+            <div class="meta-grid" id="answer-meta">
+              <div class="meta-cell">Tiempo de respuesta<strong id="meta-speed">—</strong></div>
+              <div class="meta-cell">Documentos consultados<strong id="meta-docs">—</strong></div>
+              <div class="meta-cell">Privacidad<strong id="meta-privacy">Activa</strong></div>
+            </div>
+
+            <div class="feedback-bar" id="feedback-bar" style="display:none;">
+              <span style="font-size:12.5px; color:var(--vng-muted);">¿Te sirvió esta respuesta?</span>
+              <button class="vng-anim-btn" id="fb-up-btn" type="button">👍 Fue clara</button>
+              <button class="vng-anim-btn" id="fb-down-btn" type="button">👎 Puede mejorar</button>
+              <span class="badge" id="fb-status"></span>
+            </div>
+          </section>
+
+          <!-- Inline Confirmation Card (BorderBeam active while waiting for user ok) -->
+          <section class="vng-card vng-card-beam" id="hitl-inline-card" style="display:none;">
+            <div class="section-title">
+              <span>Aviso preparado para tu decisión</span>
+              <span class="badge outline-hi" id="hitl-inline-status">Esperando confirmación</span>
+            </div>
+            <h3 id="hitl-inline-title" style="margin:0 0 6px; font-size:15px;"></h3>
+            <p id="hitl-inline-rationale" style="margin:0 0 12px; font-size:13px; color:var(--vng-muted);"></p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="hitl-inline-note" placeholder="Comentario opcional" style="flex:1; min-width:180px;">
+              <button class="rg-button" id="hitl-approve-btn" type="button">Confirmar</button>
+              <button class="rg-button outline" id="hitl-reject-btn" type="button">Descartar</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Sidebar: Plain-Spanish Supporting Cards -->
+        <aside class="side-stack">
+          <section class="vng-card">
+            <h2 class="section-title"><span>Documentos consultados</span><span id="cit-count" class="badge">0</span></h2>
+            <div id="citations-list"><div class="empty-state">Acá vas a ver los documentos oficiales que respaldan la respuesta.</div></div>
+          </section>
+
+          <section class="vng-card">
+            <h2 class="section-title"><span>Números del día revisados</span><span id="sql-count" class="badge">0</span></h2>
+            <div id="sql-list"><div class="empty-state">Cuando preguntes por la situación actual, te mostramos los datos revisados.</div></div>
+          </section>
+
+          <section class="vng-card">
+            <h2 class="section-title"><span>Cómo se verificó</span></h2>
+            <div id="inline-checks"><div class="empty-state">Sin consulta activa todavía.</div></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===================== TAB 2: ACTIVIDAD ===================== -->
+    <section class="tab-panel" id="panel-traces" role="tabpanel">
+      <div class="vng-card">
+        <div class="response-header">
+          <div>
+            <h2 class="section-title" style="margin:0;"><span>Actividad reciente</span></h2>
+            <div style="font-size:12.5px; color:var(--vng-muted); margin-top:4px;">Historial de preguntas realizadas y cómo fueron resueltas.</div>
+          </div>
+          <button class="vng-corner-btn" id="refresh-traces-btn" type="button">Actualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table class="vng-table">
+            <thead>
+              <tr>
+                <th>Pregunta</th>
+                <th>Resultado</th>
+                <th>Cómo se resolvió</th>
+                <th>Tiempo</th>
+              </tr>
+            </thead>
+            <tbody id="traces-tbody">
+              <tr><td colspan="4"><div class="empty-state">Todavía no se hicieron preguntas.</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: CALIDAD ===================== -->
+    <section class="tab-panel" id="panel-evals" role="tabpanel">
+      <div class="vng-card">
+        <div class="response-header">
+          <div>
+            <h2 class="section-title" style="margin:0;"><span>Pruebas de confianza del sistema</span></h2>
+            <div style="font-size:12.5px; color:var(--vng-muted); margin-top:4px;" id="eval-meta-subtitle">Comprobamos 28 preguntas reales para demostrar por qué cada mejora importa.</div>
+          </div>
+          <button class="vng-corner-btn" id="run-ablation-btn" type="button">Volver a probar ahora</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="vng-table">
+            <thead>
+              <tr>
+                <th>Nivel de protección</th>
+                <th>Encuentra la fuente</th>
+                <th>Datos exactos</th>
+                <th>Frena preguntas trampa</th>
+                <th>Pide confirmación</th>
+                <th>Puntaje (de 5)</th>
+                <th>Velocidad</th>
+              </tr>
+            </thead>
+            <tbody id="evals-tbody">
+              <tr><td colspan="7"><div class="empty-state">Cargando resultados...</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-title" style="margin-top:22px;"><span>Desempeño por tipo de pregunta</span></h3>
+        <div class="slice-grid" id="eval-slices-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: POR CONFIRMAR ===================== -->
+    <section class="tab-panel" id="panel-flywheel" role="tabpanel">
+      <div class="two-col">
+        <section class="vng-card">
+          <div class="response-header">
+            <h2 class="section-title" style="margin:0;"><span>Avisos esperando tu decisión</span></h2>
+            <button class="vng-anim-btn" id="refresh-actions-btn" type="button">Actualizar</button>
+          </div>
+          <div id="hitl-queue-list"><div class="empty-state">No hay avisos pendientes. Probá "Preparar aviso formal" en Consultar.</div></div>
+        </section>
+
+        <section class="vng-card">
+          <div class="response-header">
+            <h2 class="section-title" style="margin:0;"><span>Opiniones recibidas</span></h2>
+            <button class="vng-corner-btn" id="export-reg-btn" type="button">Descargar historial</button>
+          </div>
+          <div id="flywheel-stats" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;"></div>
+          <div id="feedback-list"><div class="empty-state">Todavía no hay opiniones guardadas.</div></div>
+        </section>
+      </div>
+
+      <section class="vng-card" style="margin-top:16px;">
+        <div class="response-header">
+          <div>
+            <h2 class="section-title" style="margin:0;"><span>Comparar dos respuestas lado a lado</span></h2>
+            <div style="font-size:12.5px; color:var(--vng-muted); margin-top:4px;">Mirá la diferencia entre responder sin consultar documentos y usar RegulaAI completo.</div>
+          </div>
+          <button class="vng-anim-btn" id="run-arena-btn" type="button">Comparar</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <input type="text" id="arena-query" value="¿Cómo están hoy los límites de liquidez y moneda extranjera?" style="flex:1; min-width:240px;">
+        </div>
+        <div class="two-col" id="arena-results" style="display:none; margin-top:10px;">
+          <div class="evidence-item">
+            <div class="evidence-top"><strong>Opción A</strong><span class="badge" id="arena-a-meta"></span></div>
+            <div class="answer-body" id="arena-a-text" style="font-size:13px;"></div>
+            <button class="vng-anim-btn" style="margin-top:10px;" id="vote-a-btn" type="button">Prefiero la A</button>
+          </div>
+          <div class="evidence-item">
+            <div class="evidence-top"><strong>Opción B</strong><span class="badge" id="arena-b-meta"></span></div>
+            <div class="answer-body" id="arena-b-text" style="font-size:13px;"></div>
+            <button class="vng-anim-btn" style="margin-top:10px;" id="vote-b-btn" type="button">Prefiero la B</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="site-footer">
+      <span><strong>REGULAAI</strong> · Respuestas claras, fuentes verificables y privacidad primero.</span>
+      <span>Inspirado visualmente en Vengeance UI (monocromo blanco y negro).</span>
+    </footer>
+  </div>
+
+  <!-- Source Document Drawer -->
+  <div class="drawer-backdrop" id="source-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="response-header">
+        <div>
+          <h2 id="drawer-title" style="margin:0; font-size:15px;">Texto original del documento</h2>
+          <div id="drawer-subtitle" style="font-size:12px; color:var(--vng-muted);"></div>
+        </div>
+        <button class="vng-anim-btn" id="close-drawer-btn" type="button">Cerrar</button>
+      </div>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+
+  <!-- Quick Examples Modal (⌘K) -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Ejemplos rápidos">
+    <div class="modal-card">
+      <div style="padding:12px 16px; border-bottom:1px solid var(--vng-border); display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-family:var(--font-orbitron); font-size:12px; letter-spacing:0.06em;">ELEGÍ UNA PREGUNTA</strong>
+        <span class="vng-kbd">ESC</span>
+      </div>
+      <div id="cmd-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./demo-data.js?v=20270101"></script>
+  <script type="module" src="./app.js?v=20270101"></script>
+</body>
+</html>
