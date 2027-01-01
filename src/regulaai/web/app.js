@@ -330,6 +330,7 @@ function renderRichAnswer(container, text, citations = []) {
 
   const withBold = safe
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 
   const withCitations = withBold.replace(
